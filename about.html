@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Memories</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #121212, #0a0a0a);
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    p.intro {
+      max-width: 700px;
+      text-align: center;
+      color: #aaa;
+      line-height: 1.6;
+      font-size: 1rem;
+      margin-bottom: 50px;
+    }
+
+    .credits {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      background-color: #1a1a1a;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
+      width: 90%;
+      max-width: 500px;
+      margin-bottom: 40px;
+    }
+
+    .credits h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .credit-item {
+      font-size: 1rem;
+      color: #ccc;
+    }
+
+    .credit-item span {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 30px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background-color: #ccc;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 20px;
+      color: #888;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      p.intro {
+        font-size: 0.95rem;
+      }
+      .credits {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>About Memories</h1>
+
+  <p class="intro">
+    Memories is a community-driven platform designed to let everyone share their stories, thoughts, and moments — where every voice shines, every memory inspires, and every connection brings hearts closer together.
+  </p>
+
+  <div class="credits">
+    <h2>Our Team & Credits</h2>
+    <div class="credit-item"><span>Concept & Design:</span> Team</div>
+    <div class="credit-item"><span>Frontend Developer:</span> Team</div>
+    <div class="credit-item"><span>Illustration:</span> Storytelling Art (Open Source)</div>
+    <div class="credit-item"><span>UI Theme:</span> Custom Dark Minimal</div>
+  </div>
+
+  <a href="Homepage.html" class="btn btn-primary">← Back to Home</a>
+
+  <footer>© 2025 Memories. All rights reserved.</footer>
+</body>
+</html>

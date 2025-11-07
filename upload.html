@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Memories — Upload Post</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fefefe, #f0f0f0);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #1e1e1e;
+      color: #fff;
+      text-align: center;
+      padding: 25px 0;
+      font-size: 2rem;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    nav {
+      background-color: #2c2c2c;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 12px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffcb05;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+      color: #222;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input[type="file"], textarea {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 100%;
+    }
+
+    button {
+      background-color: #1e1e1e;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ffcb05;
+      color: #000;
+    }
+
+    .post-list {
+      margin-top: 40px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .post {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .post img {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .username {
+      color: #555;
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    footer {
+      background-color: #1e1e1e;
+      color: #ccc;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Memories</header>
+
+  <nav>
+    <a href="Homepage.html">Home</a>
+    <a href="feed.html">Feed</a>
+    <a href="upload.html">Upload</a>
+    <a href="about.html">About</a>
+    <a href="join.html">Join Us</a>
+  </nav>
+
+  <div class="container">
+    <h2>Create a New Post</h2>
+
+    <form id="postForm">
+      <textarea id="caption" placeholder="Write something memorable..." rows="4" required></textarea>
+      <input type="file" id="imageUpload" accept="image/*">
+      <button type="submit">Post</button>
+    </form>
+
+    <div class="post-list" id="postList"></div>
+  </div>
+
+  <footer>© 2025 Memories | Made with Love by Team </footer>
+
+  <script>
+      const currentUser = localStorage.getItem("currentUser");
+      if (!currentUser) {
+      alert("You must log in to upload posts!");
+      window.location.href = "LOGIN_SIGNUP.html";
+    }
+
+    const postForm = document.getElementById("postForm");
+    const postList = document.getElementById("postList");
+
+    // Load existing posts
+    const posts = JSON.parse(localStorage.getItem("posts")) || [];
+
+    // Display all posts
+    function displayPosts() {
+      postList.innerHTML = "";
+      posts.forEach(post => {
+        const div = document.createElement("div");
+        div.classList.add("post");
+        div.innerHTML = `
+          <p>${post.caption}</p>
+          ${post.image ? `<img src="${post.image}" alt="post image">` : ""}
+          <p class="username">Posted by @${post.user}</p>
+        `;
+        postList.prepend(div);
+      });
+    }
+    displayPosts();
+
+    // Handle new post
+    postForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const caption = document.getElementById("caption").value;
+      const file = document.getElementById("imageUpload").files[0];
+      
+      let imageData = "";
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          imageData = event.target.result;
+          savePost(caption, imageData);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        savePost(caption, imageData);
+      }
+    });
+
+    function savePost(caption, imageData) {
+      const newPost = {
+        user: currentUser,
+        caption: caption,
+        image: imageData,
+        time: new Date().toLocaleString()
+      };
+      posts.push(newPost);
+      localStorage.setItem("posts", JSON.stringify(posts));
+      displayPosts();
+      postForm.reset();
+    }
+  </script>
+</body>
+</html>

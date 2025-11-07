@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Memories</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #121212, #0a0a0a);
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    table {
+      width: 90%;
+      max-width: 700px;
+      border-collapse: collapse;
+      background-color: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.05);
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #333;
+    }
+
+    th {
+      background-color: #222;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #222;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 25px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+      margin-top: 40px;
+    }
+
+    .btn-primary {
+      background-color: #fff;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      background-color: #ccc;
+    }
+
+    .no-users {
+      color: #aaa;
+      font-size: 1rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+
+  <table id="userTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="no-users" id="noUsers" style="display: none;">
+    No users have signed up yet.
+  </div>
+
+  <script>
+    // Simple admin password check
+    const password = prompt("Enter admin password:");
+    const ADMIN_PASSWORD = "admin123"; // change this to your own secret
+
+    if (password !== ADMIN_PASSWORD) {
+      alert("Access Denied!");
+      window.location.href = "index.html";
+    } else {
+      const users = JSON.parse(localStorage.getItem("memoriesUsers")) || [];
+      const tbody = document.querySelector("#userTable tbody");
+      const noUsers = document.getElementById("noUsers");
+
+      if (users.length === 0) {
+        noUsers.style.display = "block";
+      } else {
+        users.forEach((user, index) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+          `;
+          tbody.appendChild(row);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
